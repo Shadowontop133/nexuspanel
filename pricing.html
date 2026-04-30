@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — NexusPanel | Professional Plans for Serious Communities</title>
+  <meta name="description"
+    content="Professional Discord management plans: Setup from 399€ one-time or subscribe from 29€/month. Secure Stripe payments. Fully installed by our team." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 60px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 16px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9rem;
+    }
+
+    .compare-table th {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-top: 24px;
+    }
+
+    .compare-table td:first-child {
+      text-align: left;
+      color: var(--text-muted);
+    }
+
+    .compare-table th:nth-child(3) {
+      color: var(--accent-light);
+    }
+
+    .compare-table td:nth-child(3) {
+      background: rgba(124, 58, 237, 0.04);
+    }
+
+    .compare-table .check {
+      color: var(--success);
+    }
+
+    .compare-table .dash {
+      color: var(--text-dim);
+    }
+
+    .compare-table tr:hover td {
+      background: var(--bg-card);
+    }
+
+    .compare-table tr:hover td:nth-child(3) {
+      background: rgba(124, 58, 237, 0.08);
+    }
+
+    .compare-section-row td {
+      font-weight: 700;
+      color: var(--text);
+      padding-top: 28px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--bg-surface) !important;
+    }
+
+    @media (max-width: 600px) {
+
+      .compare-table th:nth-child(2),
+      .compare-table td:nth-child(2),
+      .compare-table th:nth-child(4),
+      .compare-table td:nth-child(4) {
+        display: none;
+      }
+    }
+
+    .guarantee {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      margin-top: 40px;
+    }
+
+    .guarantee i {
+      font-size: 1.5rem;
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    .guarantee p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .guarantee strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* ─ Scarcity banner ─ */
+    .scarcity-bar {
+      background: linear-gradient(90deg, rgba(124,58,237,0.15), rgba(168,85,247,0.1));
+      border-bottom: 1px solid rgba(124,58,237,0.2);
+      padding: 10px 24px; text-align: center; font-size: 0.85rem;
+      color: var(--accent-light); position: sticky; top: 72px; z-index: 800;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .scarcity-bar .spot-count {
+      font-weight: 800; color: #fff;
+      background: rgba(124,58,237,0.4); border-radius: 6px;
+      padding: 2px 10px; font-size: 0.9rem;
+    }
+    .scarcity-dot { display: inline-block; width: 8px; height: 8px;
+      background: #10b981; border-radius: 50;
+      animation: pulse-dot 2s ease-in-out infinite; }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    /* ─ Billing toggle ─ */
+    .billing-toggle {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin-bottom: 40px;
+    }
+    .toggle-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+    .toggle-label.active { color: var(--text); }
+    .toggle-switch {
+      position: relative; width: 52px; height: 28px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 100px; cursor: pointer; transition: background 0.3s;
+    }
+    .toggle-switch.on { background: var(--primary); border-color: var(--primary); }
+    .toggle-knob {
+      position: absolute; top: 3px; left: 3px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--text); transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .toggle-switch.on .toggle-knob { transform: translateX(24px); }
+    .save-badge {
+      background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3);
+      color: #10b981; font-size: 0.72rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 100px; text-transform: uppercase;
+      letter-spacing: 0.06em; animation: fade-in 0.3s;
+    }
+
+    /* ─ Sticky bottom CTA ─ */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 9000;
+      background: rgba(8,8,15,0.95); backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(124,58,237,0.25);
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .sticky-cta.visible { transform: translateY(0); }
+    .sticky-cta-text { font-size: 0.9rem; color: var(--text-muted); }
+    .sticky-cta-text strong { color: var(--text); display: block; font-size: 1rem; }
+    .sticky-cta-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    @media (max-width: 600px) {
+      .sticky-cta { justify-content: center; text-align: center; }
+      .sticky-cta-text { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav" id="mainNav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        NexusPanel
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="pricing.html" class="active">Pricing</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bolt"></i> Get Started</a>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary mt-16"><i class="fa-solid fa-bolt"></i> Get Started</a>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container">
+      <div class="badge fade-in"><i class="fa-solid fa-shield-halved"></i> Professional Plans for Serious Communities</div>
+      <h1 class="fade-in">Built for reliability,<br /><span class="gradient-text">security &amp; full control.</span></h1>
+      <p class="fade-in">Choose a monthly plan for ongoing management, or a one-time setup for full ownership. Secure payments via Stripe. Professional setup included.</p>
+      <div class="hero-trust fade-in" style="margin-top:28px">
+        <span><i class="fa-brands fa-stripe"></i> Secure payments via Stripe</span>
+        <span><i class="fa-solid fa-wrench"></i> Professional setup included</span>
+        <span><i class="fa-solid fa-users"></i> Trusted by growing communities</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scarcity bar -->
+  <div class="scarcity-bar" id="scarcityBar">
+    <span class="scarcity-dot"></span>
+    <span>Limited slots available for new clients this month &mdash;</span>
+    <span class="spot-count" id="spotCount">?</span>
+    <span>spots left</span>
+  </div>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <!-- Billing toggle -->
+      <div class="billing-toggle fade-in">
+        <span class="toggle-label active" id="label-monthly">Monthly</span>
+        <div class="toggle-switch" id="billingToggle" role="switch" aria-checked="false" tabindex="0">
+          <div class="toggle-knob"></div>
+        </div>
+        <span class="toggle-label" id="label-onetime">One-Time</span>
+        <span class="save-badge" id="saveBadge" style="display:none">🔥 Own it forever</span>
+      </div>
+      <div class="section-header fade-in" style="margin-bottom:40px">
+        <div class="badge"><i class="fa-solid fa-rotate"></i> Monthly Plans</div>
+        <h2>Ongoing Management <span class="gradient-text">Subscriptions</span></h2>
+        <p>Cancel anytime. Billed monthly. Designed for communities that want continuous professional support.</p>
+      </div>
+      <div class="pricing-grid fade-in">
+        <!-- Starter Sub -->
+        <div class="pricing-card">
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-price">29<span>€/mo</span></div>
+          <div class="pricing-desc">Basic support and maintenance for small communities starting their journey.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Basic support</li>
+            <li><i class="fa-solid fa-check"></i> Bug fixes</li>
+            <li><i class="fa-solid fa-check"></i> Basic maintenance</li>
+            <li><i class="fa-solid fa-check"></i> Cancel anytime</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="buyPlan('starter-sub', event)" id="buy-starter-sub">
+            <i class="fa-solid fa-bolt"></i> Get Started
+          </button>
+        </div>
+        <!-- Pro Sub -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Best Value</div>
+          <div class="pricing-plan">Pro</div>
+          <div class="pricing-price">59<span>€/mo</span></div>
+          <div class="pricing-desc">The complete ongoing service for growing communities that need full reliability.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Priority support</li>
+            <li><i class="fa-solid fa-check"></i> Updates &amp; improvements</li>
+            <li><i class="fa-solid fa-check"></i> Faster response time</li>
+            <li><i class="fa-solid fa-check"></i> Better reliability</li>
+            <li><i class="fa-solid fa-check"></i> Cancel anytime</li>
+          </ul>
+          <button class="btn btn-primary" onclick="buyPlan('pro-sub', event)" id="buy-pro-sub">
+            <i class="fa-solid fa-bolt"></i> Upgrade to Pro
+          </button>
+        </div>
+        <!-- Elite Sub -->
+        <div class="pricing-card">
+          <div class="pricing-plan">Elite</div>
+          <div class="pricing-price">99<span>€/mo</span></div>
+          <div class="pricing-desc">Premium-grade service for large communities and organizations that demand the best.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Full support</li>
+            <li><i class="fa-solid fa-check"></i> Priority fixes</li>
+            <li><i class="fa-solid fa-check"></i> Custom requests</li>
+            <li><i class="fa-solid fa-check"></i> Direct Discord contact</li>
+            <li><i class="fa-solid fa-check"></i> Premium service</li>
+            <li><i class="fa-solid fa-check"></i> Cancel anytime</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="buyPlan('elite-sub', event)" id="buy-elite-sub">
+            <i class="fa-solid fa-crown"></i> Go Elite
+          </button>
+        </div>
+      </div>
+
+      <div class="section-header fade-in" style="margin:80px 0 40px">
+        <div class="badge"><i class="fa-solid fa-bolt"></i> One-Time Setup</div>
+        <h2>Own It <span class="gradient-text">Forever</span></h2>
+        <p>Pay once, get the full setup delivered by our team. Yours permanently — no recurring charges.</p>
+      </div>
+      <div class="pricing-grid fade-in">
+
+        <!-- Starter Setup -->
+        <div class="pricing-card">
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-price">399<span>€</span></div>
+          <div class="pricing-desc">Professional bot setup for communities taking control of their server.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Discord Bot Setup</li>
+            <li><i class="fa-solid fa-check"></i> OAuth2 Verification System</li>
+            <li><i class="fa-solid fa-check"></i> Basic Audit Logs</li>
+            <li><i class="fa-solid fa-check"></i> Anti-Spam Protection</li>
+            <li><i class="fa-solid fa-check"></i> Auto Server Setup Command</li>
+            <li><i class="fa-solid fa-check"></i> Welcome / Leave Messages</li>
+            <li><i class="fa-solid fa-check"></i> 7 Days After-Sale Support</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="buyPlan('starter', event)" id="buy-starter">
+            <i class="fa-brands fa-stripe"></i> Get Started &mdash; 399&euro;
+          </button>
+          <a href="contact.html?plan=starter" class="btn btn-outline" style="margin-top:10px;font-size:0.82rem;padding:10px 20px"><i class="fa-solid fa-envelope"></i> Contact Us First</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-plan">Pro</div>
+          <div class="pricing-price">899<span>€</span></div>
+          <div class="pricing-desc">The complete package for serious, growing communities that need full control.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Starter</li>
+            <li><i class="fa-solid fa-check"></i> Full Web Dashboard</li>
+            <li><i class="fa-solid fa-check"></i> Member Management Panel</li>
+            <li><i class="fa-solid fa-check"></i> Role & Channel Management</li>
+            <li><i class="fa-solid fa-check"></i> Anti-Raid Protection</li>
+            <li><i class="fa-solid fa-check"></i> Advanced Logs & Audit Trail</li>
+            <li><i class="fa-solid fa-check"></i> Giveaway System</li>
+            <li><i class="fa-solid fa-check"></i> Suggestions System</li>
+            <li><i class="fa-solid fa-check"></i> Server Statistics</li>
+            <li><i class="fa-solid fa-check"></i> 30 Days After-Sale Support</li>
+          </ul>
+          <button class="btn btn-primary" onclick="buyPlan('pro', event)" id="buy-pro">
+            <i class="fa-brands fa-stripe"></i> Upgrade to Pro &mdash; 899&euro;
+          </button>
+          <a href="contact.html?plan=pro" class="btn btn-ghost"
+            style="margin-top:10px;font-size:0.82rem;padding:10px 20px"><i class="fa-solid fa-envelope"></i> Contact Us
+            First</a>
+        </div>
+
+        <!-- Premium -->
+        <div class="pricing-card">
+          <div class="pricing-plan">Premium</div>
+          <div class="pricing-price">1499<span>€</span></div>
+          <div class="pricing-desc">Enterprise-grade for large servers, RP communities, and organizations that demand
+            the best.</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Pro</li>
+            <li><i class="fa-solid fa-check"></i> Custom Branding & Domain</li>
+            <li><i class="fa-solid fa-check"></i> Advanced Security Suite</li>
+            <li><i class="fa-solid fa-check"></i> Hosting Setup Included</li>
+            <li><i class="fa-solid fa-check"></i> Ticket System</li>
+            <li><i class="fa-solid fa-check"></i> Custom Features (on request)</li>
+            <li><i class="fa-solid fa-check"></i> Priority Support</li>
+            <li><i class="fa-solid fa-check"></i> 60 Days After-Sale Support</li>
+          </ul>
+          <button class="btn btn-ghost" onclick="buyPlan('premium', event)" id="buy-premium">
+            <i class="fa-brands fa-stripe"></i> Go Premium &mdash; 1499&euro;
+          </button>
+          <a href="contact.html?plan=premium" class="btn btn-outline"
+            style="margin-top:10px;font-size:0.82rem;padding:10px 20px"><i class="fa-solid fa-envelope"></i> Contact Us
+            First</a>
+        </div>
+      </div>
+
+      <!-- Maintenance Add-On -->
+      <div class="addon-card fade-in">
+        <div>
+          <div class="badge" style="margin-bottom: 12px;"><i class="fa-solid fa-rotate"></i> Optional Add-On</div>
+          <h3>Monthly Maintenance Plan</h3>
+          <p>Keep your bot running smoothly with ongoing hosting help, bug fixes, updates, and priority support — every
+            month.</p>
+          <ul class="pricing-features" style="margin-top: 16px;">
+            <li><i class="fa-solid fa-check"></i> Hosting assistance</li>
+            <li><i class="fa-solid fa-check"></i> Bug fixes & patches</li>
+            <li><i class="fa-solid fa-check"></i> Feature updates</li>
+            <li><i class="fa-solid fa-check"></i> Monthly support hours</li>
+          </ul>
+        </div>
+        <div style="text-align: center; flex-shrink: 0;">
+          <div class="addon-price">29<span>€/mo</span></div>
+          <button class="btn btn-outline mt-16" onclick="buyPlan('maintenance', event)" id="buy-maintenance">
+            <i class="fa-solid fa-rotate"></i> Subscribe Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Guarantee -->
+      <div class="guarantee fade-in">
+        <i class="fa-solid fa-shield-check"></i>
+        <p>
+          <strong>100% Satisfaction Guaranteed</strong>
+          We work directly with you until you're satisfied. If anything doesn't work as expected within 14 days of
+          delivery, we fix it at no extra cost.
+        </p>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="fade-in" style="overflow-x: auto; margin-top: 80px;">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <h2>Plan <span class="gradient-text">Comparison</span></h2>
+          <p>See exactly what's included in each tier.</p>
+        </div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="text-align:left">Feature</th>
+              <th>Starter<br><span style="font-size:1rem;color:var(--text)">399€</span></th>
+              <th>Pro<br><span style="font-size:1rem;color:var(--accent-light)">899€</span></th>
+              <th>Premium<br><span style="font-size:1rem;color:var(--text)">1499€</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="compare-section-row">
+              <td colspan="4">Security</td>
+            </tr>
+            <tr>
+              <td>OAuth2 Verification</td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Anti-Spam</td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Anti-Raid</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Advanced Security Suite</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr class="compare-section-row">
+              <td colspan="4">Management</td>
+            </tr>
+            <tr>
+              <td>Web Dashboard</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Member Management</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Role Management</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Channel Management</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr class="compare-section-row">
+              <td colspan="4">Community</td>
+            </tr>
+            <tr>
+              <td>Giveaways</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Suggestions</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Ticket System</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Custom Branding</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr class="compare-section-row">
+              <td colspan="4">Support</td>
+            </tr>
+            <tr>
+              <td>After-Sale Support</td>
+              <td>7 days</td>
+              <td>30 days</td>
+              <td>60 days</td>
+            </tr>
+            <tr>
+              <td>Priority Support</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+            <tr>
+              <td>Hosting Setup</td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-minus dash"></i></td>
+              <td><i class="fa-solid fa-check check"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta-section cta-final" style="position:relative;overflow:hidden">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+    <div class="container" style="position:relative;z-index:1">
+      <div class="badge fade-in"><i class="fa-solid fa-comments"></i> Need something custom?</div>
+      <h2 class="fade-in">Not sure which plan fits?<br /><span class="gradient-text">We'll find the right
+          solution.</span></h2>
+      <p class="fade-in">Contact us for a custom setup, a live demo, or any questions about our plans.</p>
+      <div class="cta-actions fade-in">
+        <a href="contact.html" class="btn btn-primary btn-lg" id="pricingContactBtn"><i
+            class="fa-solid fa-envelope"></i> Contact for Custom Solutions</a>
+        <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-lg" id="pricingDiscordBtn"><i
+            class="fa-brands fa-discord"></i> Contact on Discord</a>
+        <a href="dashboard-demo.html" class="btn btn-ghost btn-lg"><i class="fa-solid fa-display"></i> View Dashboard
+          Demo</a>
+      </div>
+      <div class="cta-trust fade-in">
+        <span><i class="fa-brands fa-stripe"></i> Secure payments via Stripe</span>
+        <span><i class="fa-solid fa-wrench"></i> Professional setup included</span>
+        <span><i class="fa-solid fa-headset"></i> Real human support</span>
+        <span><i class="fa-solid fa-users"></i> Trusted by growing communities</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>NexusPanel
+          </a>
+          <p>Professional Discord bot and dashboard for serious community owners.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="demo.html">Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p style="color:var(--text-dim)">&copy; 2025 NexusPanel. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://discord.gg/" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="#"><i class="fa-brands fa-github"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Sticky CTA -->
+  <div class="sticky-cta" id="stickyCta">
+    <div class="sticky-cta-text">
+      <strong>Start managing your Discord server like a pro.</strong>
+      <span>Professional setup included &mdash; secure payments via Stripe.</span>
+    </div>
+    <div class="sticky-cta-actions">
+      <button class="btn btn-primary" onclick="buyPlan('pro-sub', event)">
+        <i class="fa-solid fa-bolt"></i> Get Started Now
+      </button>
+      <a href="contact.html" class="btn btn-ghost btn-sm">
+        <i class="fa-solid fa-comments"></i> Ask a question
+      </a>
+    </div>
+  </div>
+
+  <script>
+  // ─── SCARCITY COUNTER ─────────────────────────────────────────────────
+  (function() {
+    // Persist across page loads so the number doesn't jump
+    const KEY = 'np_spots';
+    let spots = parseInt(sessionStorage.getItem(KEY));
+    if (!spots || spots < 1 || spots > 7) {
+      spots = Math.floor(Math.random() * 4) + 3; // 3-6
+      sessionStorage.setItem(KEY, spots);
+    }
+    document.getElementById('spotCount').textContent = spots;
+  })();
+
+  // ─── BILLING TOGGLE ──────────────────────────────────────────────────
+  (function() {
+    const toggle   = document.getElementById('billingToggle');
+    const saveBadge = document.getElementById('saveBadge');
+    const lMonthly = document.getElementById('label-monthly');
+    const lOnetime = document.getElementById('label-onetime');
+
+    // All plan grid sections — first = subscriptions, second = one-time
+    const grids = document.querySelectorAll('.pricing-grid');
+    // section-header pairs between the grids
+    const subHeaders  = document.querySelectorAll('[data-section="sub"]');
+    const setupHeaders = document.querySelectorAll('[data-section="setup"]');
+
+    let isOneTime = false;
+
+    function applyView() {
+      if (isOneTime) {
+        // Show one-time, hide monthly
+        grids[0] && (grids[0].style.display = 'none');
+        grids[1] && (grids[1].style.display = '');
+        toggle.classList.add('on');
+        toggle.setAttribute('aria-checked', 'true');
+        lMonthly.classList.remove('active');
+        lOnetime.classList.add('active');
+        saveBadge.style.display = '';
+      } else {
+        // Show monthly, hide one-time
+        grids[0] && (grids[0].style.display = '');
+        grids[1] && (grids[1].style.display = 'none');
+        toggle.classList.remove('on');
+        toggle.setAttribute('aria-checked', 'false');
+        lMonthly.classList.add('active');
+        lOnetime.classList.remove('active');
+        saveBadge.style.display = 'none';
+      }
+    }
+
+    toggle.addEventListener('click', () => { isOneTime = !isOneTime; applyView(); });
+    toggle.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { isOneTime = !isOneTime; applyView(); } });
+
+    // Init: show monthly by default
+    applyView();
+  })();
+
+  // ─── STICKY CTA ─────────────────────────────────────────────────────
+  (function() {
+    const cta = document.getElementById('stickyCta');
+    let shown = false;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400 && !shown) { shown = true; cta.classList.add('visible'); }
+      else if (window.scrollY < 200 && shown) { shown = false; cta.classList.remove('visible'); }
+    }, { passive: true });
+  })();
+  </script>
+</body>
+</html>

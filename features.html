@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — NexusPanel | Discord Server Management Platform</title>
+  <meta name="description" content="Explore every feature included in NexusPanel — OAuth2 verification, security, logs, member management, and more." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .features-category { margin-bottom: 72px; }
+    .features-category-title {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 32px; padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .features-category-title .cat-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--primary-glow); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-light); font-size: 1.1rem;
+    }
+    .features-category-title h2 { font-size: 1.4rem; }
+    .feature-item {
+      background: var(--bg-card); border: 1px solid var(--border-light);
+      border-radius: var(--radius); padding: 24px 28px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: all var(--transition);
+    }
+    .feature-item:hover { border-color: var(--border); transform: translateX(4px); }
+    .feature-item-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: var(--primary-glow); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-light); font-size: 0.9rem;
+    }
+    .feature-item h3 { font-size: 1rem; margin-bottom: 6px; }
+    .feature-item p { font-size: 0.9rem; }
+    .feature-list { display: flex; flex-direction: column; gap: 12px; }
+    .feature-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 768px) { .feature-2col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      NexusPanel
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html" class="active">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="pricing.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bolt"></i> Get Started</a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="pricing.html" class="btn btn-primary mt-16"><i class="fa-solid fa-bolt"></i> Get Started</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container">
+    <div class="badge fade-in"><i class="fa-solid fa-puzzle-piece"></i> Full Feature List</div>
+    <h1 class="fade-in">Everything Included.<br /><span class="gradient-text">Nothing Missing.</span></h1>
+    <p class="fade-in">A complete suite of tools built for Discord server owners who want full control over their community.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 40px;">
+  <div class="container">
+
+    <!-- Security -->
+    <div class="features-category fade-in">
+      <div class="features-category-title">
+        <div class="cat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h2>Security & Protection</h2>
+      </div>
+      <div class="feature-2col">
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-user-check"></i></div>
+          <div>
+            <h3>OAuth2 Verification System</h3>
+            <p>Force members to verify their identity via Discord OAuth2 before accessing your server. Automatically assign verified roles on success.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-ban"></i></div>
+          <div>
+            <h3>Anti-Spam Protection</h3>
+            <p>Configurable message rate limits, duplicate detection, and mention spam filters with auto-mute and progressive warning system.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-tower-observation"></i></div>
+          <div>
+            <h3>Anti-Raid System</h3>
+            <p>Detects mass join patterns and unusual activity. Triggers automatic lockdown mode to protect your server in real-time.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-lock"></i></div>
+          <div>
+            <h3>Secure Staff Access</h3>
+            <p>Role-based access control for dashboard staff. Each staff member sees only what they're permitted to manage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Management -->
+    <div class="features-category fade-in">
+      <div class="features-category-title">
+        <div class="cat-icon"><i class="fa-solid fa-sliders"></i></div>
+        <h2>Server Management</h2>
+      </div>
+      <div class="feature-2col">
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-users-gear"></i></div>
+          <div>
+            <h3>Member Management</h3>
+            <p>Full member panel — search, filter, view profiles, issue warnings, kick, ban, or add/remove roles from the dashboard.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-user-tag"></i></div>
+          <div>
+            <h3>Role Management</h3>
+            <p>Create, edit, delete, and assign roles visually. Set colors, permissions, and organize your role hierarchy with ease.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-hashtag"></i></div>
+          <div>
+            <h3>Channel Management</h3>
+            <p>Manage all channels and categories from the dashboard. Create, rename, reorder, and set permissions without opening Discord.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div>
+            <h3>Auto Server Setup</h3>
+            <p>Deploy your entire server structure — categories, channels, roles, and permissions — with a single command.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="features-category fade-in">
+      <div class="features-category-title">
+        <div class="cat-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <h2>Web Dashboard</h2>
+      </div>
+      <div class="feature-2col">
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div>
+            <h3>Server Statistics</h3>
+            <p>Visual analytics for member growth, activity trends, messages, join/leave rates, and more — updated in real-time.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-scroll"></i></div>
+          <div>
+            <h3>Audit Log System</h3>
+            <p>Searchable, filterable log of every action taken in your server. Track moderation, configuration changes, and member events.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-brands fa-discord"></i></div>
+          <div>
+            <h3>Discord OAuth2 Login</h3>
+            <p>Staff log into the dashboard securely using their Discord account. No separate passwords or accounts needed.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <div>
+            <h3>Fully Responsive UI</h3>
+            <p>Manage your server from any device. The dashboard is optimized for desktop, tablet, and mobile screens.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community -->
+    <div class="features-category fade-in">
+      <div class="features-category-title">
+        <div class="cat-icon"><i class="fa-solid fa-people-group"></i></div>
+        <h2>Community Tools</h2>
+      </div>
+      <div class="feature-2col">
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-gift"></i></div>
+          <div>
+            <h3>Giveaway System</h3>
+            <p>Create, manage, and automatically draw giveaway winners. Supports multiple entries, role requirements, and custom duration.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <div>
+            <h3>Suggestions System</h3>
+            <p>Let members submit suggestions with reactions-based voting. Staff can approve, deny, or respond to suggestions from the dashboard.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-bell"></i></div>
+          <div>
+            <h3>Welcome & Leave Messages</h3>
+            <p>Custom welcome and goodbye messages sent to a designated channel when members join or leave your server.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-item-icon"><i class="fa-solid fa-ticket"></i></div>
+          <div>
+            <h3>Ticket System</h3>
+            <p>Members can open support tickets directly in Discord. Staff manage, respond, and close tickets with full history logging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-section cta-final" style="position:relative;overflow:hidden">
+  <div class="cta-orb cta-orb-1"></div>
+  <div class="cta-orb cta-orb-2"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="badge fade-in"><i class="fa-solid fa-rocket"></i> Start managing your server like a pro</div>
+    <h2 class="fade-in">Ready to upgrade<br /><span class="gradient-text">your server?</span></h2>
+    <p class="fade-in">Get every feature listed above. One-time payment, yours forever. Fully installed by our team.</p>
+    <div class="cta-actions fade-in">
+      <a href="pricing.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt"></i> Get Started</a>
+      <a href="dashboard-demo.html" class="btn btn-ghost btn-lg"><i class="fa-solid fa-display"></i> View Dashboard</a>
+      <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-lg"><i class="fa-brands fa-discord"></i> Contact on Discord</a>
+    </div>
+    <div class="cta-trust fade-in">
+      <span><i class="fa-solid fa-shield-halved"></i> One-time payment</span>
+      <span><i class="fa-solid fa-wrench"></i> Fully installed by our team</span>
+      <span><i class="fa-solid fa-headset"></i> Real human support</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>NexusPanel</a>
+        <p>Professional Discord bot and dashboard for serious community owners.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="demo.html">Demo</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p style="color:var(--text-dim)">&copy; 2025 NexusPanel. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="https://discord.gg/" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

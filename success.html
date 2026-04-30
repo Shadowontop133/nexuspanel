@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful — NexusPanel</title>
+  <meta name="description" content="Thank you for purchasing NexusPanel. We will contact you shortly to start your setup." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .success-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 120px 24px 80px; position: relative;
+    }
+    .success-bg {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(16,185,129,0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 40% at 80% 80%, rgba(124,58,237,0.1) 0%, transparent 50%);
+    }
+    .success-grid {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.08;
+      background-image: linear-gradient(rgba(16,185,129,0.4) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(16,185,129,0.4) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+    }
+    .success-card {
+      position: relative; z-index: 1;
+      background: var(--bg-card); border: 1px solid rgba(16,185,129,0.25);
+      border-radius: var(--radius-lg); padding: 56px 48px; max-width: 580px; width: 100%;
+      text-align: center; box-shadow: 0 0 60px rgba(16,185,129,0.08), 0 40px 80px rgba(0,0,0,0.4);
+    }
+    .success-icon {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 28px;
+      background: rgba(16,185,129,0.12); border: 2px solid rgba(16,185,129,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #10b981;
+      animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-card h1 { font-size: 2rem; margin-bottom: 16px; }
+    .success-card p { font-size: 1rem; max-width: 420px; margin: 0 auto 32px; }
+    .success-steps {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 32px; text-align: left;
+    }
+    .success-steps h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 16px; }
+    .success-step { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .success-step:last-child { margin-bottom: 0; }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary-glow); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: var(--accent-light);
+    }
+    .step-text strong { display: block; font-size: 0.9rem; color: var(--text); }
+    .step-text span { font-size: 0.83rem; color: var(--text-muted); }
+    .success-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .session-info {
+      margin-top: 28px; padding: 12px 16px;
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: 8px; font-size: 0.75rem; color: var(--text-dim);
+    }
+    .plan-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25);
+      color: #10b981; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 16px; border-radius: 100px; text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      NexusPanel
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-house"></i> Home</a>
+    </div>
+  </div>
+</nav>
+
+<div class="success-bg"></div>
+<div class="success-grid"></div>
+
+<div class="success-wrap">
+  <div class="success-card fade-in">
+
+    <div class="success-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <div class="plan-badge" id="planBadge" style="display:none">
+      <i class="fa-solid fa-check"></i> <span id="planName"></span>
+    </div>
+
+    <h1>Payment <span class="gradient-text" style="background:linear-gradient(135deg,#10b981,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Successful!</span></h1>
+    <p>Thank you for your purchase. Our team will contact you <strong style="color:var(--text)">within 2–4 hours on Discord</strong> to begin your setup. Check your DMs!</p>
+
+    <div class="success-steps">
+      <h3>What happens next?</h3>
+      <div class="success-step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>We contact you on Discord</strong>
+          <span>Our team will reach out within 2–4 hours to confirm your order.</span>
+        </div>
+      </div>
+      <div class="success-step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>You grant server access</strong>
+          <span>Temporarily grant us admin access so we can install and configure everything.</span>
+        </div>
+      </div>
+      <div class="success-step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>We set up your dashboard</strong>
+          <span>Full installation typically takes 24–72 hours depending on your plan.</span>
+        </div>
+      </div>
+      <div class="success-step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <strong>You go live</strong>
+          <span>We walk you through your new dashboard and hand everything over to you.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="success-actions">
+      <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-lg" id="discordBtn">
+        <i class="fa-brands fa-discord"></i> Contact us on Discord
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-lg">
+        <i class="fa-solid fa-house"></i> Back to Home
+      </a>
+    </div>
+
+    <div class="session-info" id="sessionInfo" style="display:none">
+      <i class="fa-solid fa-receipt"></i> Order reference: <code id="sessionId"></code>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Read URL params
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get('session_id');
+  const plan = params.get('plan');
+
+  const PLAN_LABELS = {
+    starter: 'Starter Plan — 299€',
+    pro: 'Pro Plan — 699€',
+    premium: 'Premium Plan — 1199€',
+    maintenance: 'Maintenance — 29€/mo',
+  };
+
+  if (plan && PLAN_LABELS[plan]) {
+    const badge = document.getElementById('planBadge');
+    const planName = document.getElementById('planName');
+    badge.style.display = 'inline-flex';
+    planName.textContent = PLAN_LABELS[plan];
+  }
+
+  if (sessionId) {
+    const info = document.getElementById('sessionInfo');
+    const sid = document.getElementById('sessionId');
+    info.style.display = 'block';
+    sid.textContent = sessionId;
+  }
+</script>
+</body>
+</html>

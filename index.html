@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusPanel — Professional Discord Server Management Platform</title>
+  <meta name="description" content="Manage and secure your Discord server with NexusPanel — a powerful bot and web dashboard built for communities and businesses." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .hero-mockup {
+      margin-top: 80px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 60px rgba(124,58,237,0.15);
+    }
+    .mockup-bar {
+      background: var(--bg-surface);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .mockup-dot.red { background: #ff5f57; }
+    .mockup-dot.yellow { background: #febc2e; }
+    .mockup-dot.green { background: #28c840; }
+    .mockup-url {
+      flex: 1; background: var(--bg-card); border-radius: 6px;
+      padding: 5px 14px; font-size: 0.75rem; color: var(--text-dim);
+      margin-left: 12px;
+    }
+    .mockup-body { display: flex; min-height: 320px; }
+    .mockup-sidebar {
+      width: 200px; background: var(--bg-surface); border-right: 1px solid var(--border-light);
+      padding: 20px 12px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
+    }
+    .mockup-sidebar-item {
+      padding: 8px 14px; border-radius: 8px; font-size: 0.78rem;
+      color: var(--text-muted); display: flex; align-items: center; gap: 8px;
+    }
+    .mockup-sidebar-item.active { background: var(--primary-glow); color: var(--accent-light); }
+    .mockup-sidebar-item i { font-size: 0.75rem; }
+    .mockup-content { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .mockup-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .mockup-stat-card {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .mockup-stat-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+    .mockup-stat-val { font-size: 1.3rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+    .mockup-chart { flex: 1; background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .mockup-chart-title { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .mockup-bars { display: flex; align-items: flex-end; gap: 8px; height: 80px; }
+    .mockup-bar-col { flex: 1; border-radius: 4px 4px 0 0; background: var(--primary-glow); border: 1px solid var(--border); }
+    @media (max-width: 768px) { .mockup-sidebar { display: none; } .mockup-stats { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      NexusPanel
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="dashboard-demo.html">Dashboard</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="pricing.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bolt"></i> Get Started</a>
+    </div>
+    <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="dashboard-demo.html">Dashboard</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="pricing.html" class="btn btn-primary mt-16"><i class="fa-solid fa-bolt"></i> Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="container">
+    <div class="hero-content fade-in">
+      <div class="badge"><i class="fa-solid fa-star"></i> Professional Discord Management Platform</div>
+      <h1>All-in-one Discord<br /><span class="gradient-text">Server Management Platform</span></h1>
+      <p>Manage members, roles, security, verification, and analytics from a powerful web dashboard. Built for communities and businesses that take it seriously.</p>
+      <div class="hero-actions">
+        <a href="pricing.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt"></i> Get Started</a>
+        <a href="dashboard-demo.html" class="btn btn-ghost btn-lg"><i class="fa-solid fa-display"></i> View Dashboard</a>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fa-solid fa-lock"></i> Secure OAuth2 Verification</span>
+        <span><i class="fa-solid fa-gauge-high"></i> Professional Dashboard</span>
+        <span><i class="fa-solid fa-users"></i> Built for Communities & Businesses</span>
+        <span><i class="fa-solid fa-server"></i> Reliable & Scalable</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" data-counter="500" data-suffix="+">0+</div>
+          <div class="label">Servers Managed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-counter="50000" data-suffix="+">0+</div>
+          <div class="label">Members Protected</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-counter="99" data-suffix="%">0%</div>
+          <div class="label">Uptime Guaranteed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-counter="24" data-suffix="/7">0</div>
+          <div class="label">Support Available</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Mockup -->
+    <div class="hero-mockup fade-in fade-in-delay-2">
+      <div class="mockup-bar">
+        <div class="mockup-dot red"></div>
+        <div class="mockup-dot yellow"></div>
+        <div class="mockup-dot green"></div>
+        <div class="mockup-url">dashboard.nexuspanel.app / overview</div>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-sidebar">
+          <div class="mockup-sidebar-item active"><i class="fa-solid fa-house"></i> Overview</div>
+          <div class="mockup-sidebar-item"><i class="fa-solid fa-users"></i> Members</div>
+          <div class="mockup-sidebar-item"><i class="fa-solid fa-user-tag"></i> Roles</div>
+          <div class="mockup-sidebar-item"><i class="fa-solid fa-shield"></i> Security</div>
+          <div class="mockup-sidebar-item"><i class="fa-solid fa-list"></i> Logs</div>
+          <div class="mockup-sidebar-item"><i class="fa-solid fa-check-circle"></i> Verification</div>
+          <div class="mockup-sidebar-item"><i class="fa-solid fa-gift"></i> Giveaways</div>
+          <div class="mockup-sidebar-item"><i class="fa-solid fa-lightbulb"></i> Suggestions</div>
+        </div>
+        <div class="mockup-content">
+          <div class="mockup-stats">
+            <div class="mockup-stat-card">
+              <div class="mockup-stat-label">Total Members</div>
+              <div class="mockup-stat-val" style="color:#a855f7">2,847</div>
+            </div>
+            <div class="mockup-stat-card">
+              <div class="mockup-stat-label">Online Now</div>
+              <div class="mockup-stat-val" style="color:#10b981">412</div>
+            </div>
+            <div class="mockup-stat-card">
+              <div class="mockup-stat-label">Verified</div>
+              <div class="mockup-stat-val" style="color:#7c3aed">2,391</div>
+            </div>
+            <div class="mockup-stat-card">
+              <div class="mockup-stat-label">Alerts Today</div>
+              <div class="mockup-stat-val" style="color:#f59e0b">3</div>
+            </div>
+          </div>
+          <div class="mockup-chart">
+            <div class="mockup-chart-title">Member Activity — Last 7 Days</div>
+            <div class="mockup-bars">
+              <div class="mockup-bar-col" style="height:40%"></div>
+              <div class="mockup-bar-col" style="height:60%"></div>
+              <div class="mockup-bar-col" style="height:50%"></div>
+              <div class="mockup-bar-col" style="height:80%"></div>
+              <div class="mockup-bar-col" style="height:65%"></div>
+              <div class="mockup-bar-col" style="height:90%; background: linear-gradient(180deg, #7c3aed, #a855f7); border-color: var(--primary);"></div>
+              <div class="mockup-bar-col" style="height:75%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="section" style="padding:60px 0;background:var(--bg-surface);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light)">
+  <div class="container">
+    <div class="section-header fade-in" style="margin-bottom:40px">
+      <div class="badge"><i class="fa-solid fa-shield-check"></i> Trusted by Growing Communities</div>
+      <h2>Built for serious servers.<br /><span class="gradient-text">Proven results.</span></h2>
+    </div>
+    <div class="grid-4 fade-in">
+      <div class="trust-card">
+        <div class="trust-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="trust-val">500+</div>
+        <div class="trust-label">Servers Managed</div>
+        <p>Active communities rely on NexusPanel every day to manage their members and operations.</p>
+      </div>
+      <div class="trust-card fade-in-delay-1">
+        <div class="trust-icon"><i class="fa-solid fa-lock"></i></div>
+        <div class="trust-val">100%</div>
+        <div class="trust-label">Secure Verification</div>
+        <p>Secure OAuth2 verification system that blocks bots, alt accounts, and unauthorized access.</p>
+      </div>
+      <div class="trust-card fade-in-delay-2">
+        <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="trust-val">Real-time</div>
+        <div class="trust-label">Moderation Tools</div>
+        <p>Advanced anti-spam, anti-raid, and moderation tools responding in under 3 seconds.</p>
+      </div>
+      <div class="trust-card fade-in-delay-3">
+        <div class="trust-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <div class="trust-val">Live</div>
+        <div class="trust-label">Dashboard Control</div>
+        <p>Real-time dashboard with full server control — no Discord commands needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="badge"><i class="fa-solid fa-trophy"></i> Why Choose Us</div>
+      <h2>Everything you need to run a<br /><span class="gradient-text">professional server</span></h2>
+      <p>No generic bots. A complete, custom-built system tailored for serious communities.</p>
+    </div>
+    <div class="grid-4">
+      <div class="why-card fade-in">
+        <div class="why-num">01</div>
+        <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Military-Grade Security</h3>
+        <p>Anti-raid, anti-spam, and OAuth2 verification to keep your community safe from bots and threats.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-1">
+        <div class="why-num">02</div>
+        <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+        <h3>Real-Time Dashboard</h3>
+        <p>Manage everything from a sleek web panel. No commands needed — just point, click, and control.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-2">
+        <div class="why-num">03</div>
+        <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Full Automation</h3>
+        <p>Auto-roles, auto-verification, auto-setup. Your server configures itself so you don't have to.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-3">
+        <div class="why-num">04</div>
+        <div class="card-icon"><i class="fa-solid fa-headset"></i></div>
+        <h3>Dedicated Support</h3>
+        <p>Real humans, real help. Get direct support from the developer, not a chatbot ticketing system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE PREVIEW -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="badge"><i class="fa-solid fa-puzzle-piece"></i> Core Features</div>
+      <h2>Built for <span class="gradient-text">power users</span></h2>
+      <p>Every feature your community needs, built into one cohesive system.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="card fade-in">
+        <div class="card-icon"><i class="fa-brands fa-discord"></i></div>
+        <h3>OAuth2 Verification</h3>
+        <p>Secure member verification via Discord OAuth2. Automatically grant roles upon successful verification.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-1">
+        <div class="card-icon"><i class="fa-solid fa-users-gear"></i></div>
+        <h3>Member Management</h3>
+        <p>View, search, warn, kick, ban, or manage any member directly from the web dashboard.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-2">
+        <div class="card-icon"><i class="fa-solid fa-user-tag"></i></div>
+        <h3>Role Management</h3>
+        <p>Create, assign, and manage roles with a visual interface. No more typing long commands.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon"><i class="fa-solid fa-ban"></i></div>
+        <h3>Anti-Spam Protection</h3>
+        <p>Intelligent spam detection with configurable thresholds, auto-mute, and warning system.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-1">
+        <div class="card-icon"><i class="fa-solid fa-tower-observation"></i></div>
+        <h3>Anti-Raid Protection</h3>
+        <p>Automatic lockdown mode triggered when raid patterns are detected. Your server stays safe.</p>
+      </div>
+      <div class="card fade-in fade-in-delay-2">
+        <div class="card-icon"><i class="fa-solid fa-scroll"></i></div>
+        <h3>Audit Logs</h3>
+        <p>Full audit trail of every action. Know exactly who did what, when, and why — always.</p>
+      </div>
+    </div>
+    <div class="text-center mt-32 fade-in">
+      <a href="features.html" class="btn btn-outline"><i class="fa-solid fa-arrow-right"></i> See All Features</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DASHBOARD DEMO -->
+<section class="section demo-cta-section">
+  <div class="container">
+    <div class="demo-cta-inner fade-in">
+      <div class="demo-cta-left">
+        <div class="badge"><i class="fa-solid fa-display"></i> Interactive Preview</div>
+        <h2>See the dashboard<br /><span class="gradient-text">in action, live.</span></h2>
+        <p>Explore a fully interactive preview of the NexusPanel — no account needed. See exactly what you're getting before you buy.</p>
+        <div class="demo-cta-actions">
+          <a href="dashboard-demo.html" class="btn btn-primary btn-lg" id="viewDashboardDemoBtn"><i class="fa-solid fa-play"></i> View Live Dashboard Demo</a>
+          <a href="pricing.html" class="btn btn-ghost btn-lg"><i class="fa-solid fa-bolt"></i> Get Started</a>
+        </div>
+      </div>
+      <div class="demo-cta-right">
+        <div class="mini-dash-preview">
+          <div class="mini-dash-bar">
+            <div class="mockup-dot red"></div><div class="mockup-dot yellow"></div><div class="mockup-dot green"></div>
+            <span class="mini-dash-url">dashboard.nexuspanel.app</span>
+          </div>
+          <div class="mini-dash-body">
+            <div class="mini-dash-sidebar">
+              <div class="mini-nav-item active"><i class="fa-solid fa-house"></i></div>
+              <div class="mini-nav-item"><i class="fa-solid fa-users"></i></div>
+              <div class="mini-nav-item"><i class="fa-solid fa-shield"></i></div>
+              <div class="mini-nav-item"><i class="fa-solid fa-scroll"></i></div>
+              <div class="mini-nav-item"><i class="fa-solid fa-gear"></i></div>
+            </div>
+            <div class="mini-dash-content">
+              <div class="mini-stat-row">
+                <div class="mini-stat purple">2,847<span>Members</span></div>
+                <div class="mini-stat green">412<span>Online</span></div>
+                <div class="mini-stat amber">3<span>Alerts</span></div>
+              </div>
+              <div class="mini-chart">
+                <div class="mini-bar" style="height:45%"></div>
+                <div class="mini-bar" style="height:65%"></div>
+                <div class="mini-bar" style="height:50%"></div>
+                <div class="mini-bar" style="height:80%"></div>
+                <div class="mini-bar" style="height:60%"></div>
+                <div class="mini-bar highlight" style="height:95%"></div>
+                <div class="mini-bar" style="height:70%"></div>
+              </div>
+              <div class="mini-log-row"><span class="mini-log-dot green"></span><span class="mini-log-text">Member verified — Alex#1234</span></div>
+              <div class="mini-log-row"><span class="mini-log-dot amber"></span><span class="mini-log-text">Spam detected — AutoMod triggered</span></div>
+              <div class="mini-log-row"><span class="mini-log-dot purple"></span><span class="mini-log-text">Role assigned — Trusted Member</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section class="section" style="background: var(--bg-surface); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="badge"><i class="fa-solid fa-tag"></i> Simple Pricing</div>
+      <h2>One-time payment.<br /><span class="gradient-text">Yours forever.</span></h2>
+      <p>No subscriptions. Pay once, own it. Optional maintenance add-on available.</p>
+    </div>
+    <div class="pricing-grid fade-in">
+      <div class="pricing-card">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price">299<span>€</span></div>
+        <div class="pricing-desc">Perfect for small communities getting started.</div>
+        <ul class="pricing-features">
+          <li><i class="fa-solid fa-check"></i> OAuth2 Verification</li>
+          <li><i class="fa-solid fa-check"></i> Basic Logs</li>
+          <li><i class="fa-solid fa-check"></i> Anti-Spam Protection</li>
+          <li><i class="fa-solid fa-check"></i> Server Auto-Setup</li>
+          <li><i class="fa-solid fa-check"></i> 7 Days Support</li>
+        </ul>
+        <a href="contact.html?plan=starter" class="btn btn-ghost">Get Starter</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-plan">Pro</div>
+        <div class="pricing-price">699<span>€</span></div>
+        <div class="pricing-desc">The full experience for growing communities.</div>
+        <ul class="pricing-features">
+          <li><i class="fa-solid fa-check"></i> Full Web Dashboard</li>
+          <li><i class="fa-solid fa-check"></i> Member Management</li>
+          <li><i class="fa-solid fa-check"></i> Role & Channel Management</li>
+          <li><i class="fa-solid fa-check"></i> Anti-Raid Protection</li>
+          <li><i class="fa-solid fa-check"></i> Advanced Logs</li>
+          <li><i class="fa-solid fa-check"></i> 30 Days Support</li>
+        </ul>
+        <a href="contact.html?plan=pro" class="btn btn-primary">Get Pro</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-plan">Premium</div>
+        <div class="pricing-price">1199<span>€</span></div>
+        <div class="pricing-desc">Enterprise-grade for large, professional servers.</div>
+        <ul class="pricing-features">
+          <li><i class="fa-solid fa-check"></i> Custom Branding</li>
+          <li><i class="fa-solid fa-check"></i> Full Dashboard</li>
+          <li><i class="fa-solid fa-check"></i> Advanced Security Suite</li>
+          <li><i class="fa-solid fa-check"></i> Hosting Setup Included</li>
+          <li><i class="fa-solid fa-check"></i> Priority Support</li>
+          <li><i class="fa-solid fa-check"></i> Custom Features</li>
+        </ul>
+        <a href="contact.html?plan=premium" class="btn btn-ghost">Get Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="section before-after-section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="badge"><i class="fa-solid fa-code-compare"></i> Before / After</div>
+      <h2>The difference is<br /><span class="gradient-text">night and day.</span></h2>
+      <p>See what your community looks like before and after NexusPanel takes control.</p>
+    </div>
+    <div class="ba-grid fade-in">
+      <div class="ba-card ba-before">
+        <div class="ba-label"><i class="fa-solid fa-circle-xmark"></i> Without NexusPanel</div>
+        <ul class="ba-list">
+          <li><i class="fa-solid fa-xmark"></i> Manual role assignment, slow & error-prone</li>
+          <li><i class="fa-solid fa-xmark"></i> No real verification — bots & alts flood in</li>
+          <li><i class="fa-solid fa-xmark"></i> Spam & raids handled manually, hours late</li>
+          <li><i class="fa-solid fa-xmark"></i> No audit trail — who did what? No idea.</li>
+          <li><i class="fa-solid fa-xmark"></i> Managing via Discord commands — chaotic</li>
+          <li><i class="fa-solid fa-xmark"></i> Members leave due to poor experience</li>
+        </ul>
+      </div>
+      <div class="ba-divider-col"><div class="ba-vs">VS</div></div>
+      <div class="ba-card ba-after">
+        <div class="ba-label"><i class="fa-solid fa-circle-check"></i> With NexusPanel</div>
+        <ul class="ba-list">
+          <li><i class="fa-solid fa-check"></i> Auto-roles on verification, instant & accurate</li>
+          <li><i class="fa-solid fa-check"></i> OAuth2 + multi-layer verification blocks all bots</li>
+          <li><i class="fa-solid fa-check"></i> Anti-raid auto-lockdown in under 3 seconds</li>
+          <li><i class="fa-solid fa-check"></i> Full audit logs — every action recorded forever</li>
+          <li><i class="fa-solid fa-check"></i> Beautiful web dashboard — point, click, done</li>
+          <li><i class="fa-solid fa-check"></i> Professional server = retained, loyal community</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS THIS FOR -->
+<section class="section for-who-section" style="background: var(--bg-surface); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="badge"><i class="fa-solid fa-crosshairs"></i> Who Is This For?</div>
+      <h2>Built for communities<br /><span class="gradient-text">that take it seriously.</span></h2>
+      <p>Whether you run a gaming clan, a RP server, or a developer hub — NexusPanel scales to fit.</p>
+    </div>
+    <div class="grid-4 fade-in">
+      <div class="for-card">
+        <div class="for-icon"><i class="fa-solid fa-gamepad"></i></div>
+        <h3>FiveM Servers</h3>
+        <p>Manage allow-lists, staff roles, and ban appeals for your FiveM RP server with full automation.</p>
+        <div class="for-tag">FiveM</div>
+      </div>
+      <div class="for-card fade-in-delay-1">
+        <div class="for-icon"><i class="fa-solid fa-trophy"></i></div>
+        <h3>Gaming Communities</h3>
+        <p>Keep your gaming clan organized with auto-roles, tournaments, giveaways, and moderation reports.</p>
+        <div class="for-tag">Gaming</div>
+      </div>
+      <div class="for-card fade-in-delay-2">
+        <div class="for-icon"><i class="fa-solid fa-masks-theater"></i></div>
+        <h3>RP Communities</h3>
+        <p>Control whitelist access, character roles, and staff hierarchy for immersive roleplay environments.</p>
+        <div class="for-tag">Roleplay</div>
+      </div>
+      <div class="for-card fade-in-delay-3">
+        <div class="for-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>Developer Hubs</h3>
+        <p>Secure your dev community with OAuth2 verification, API key channels, and structured access tiers.</p>
+        <div class="for-tag">Dev</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="badge"><i class="fa-solid fa-circle-question"></i> FAQ</div>
+      <h2>Common <span class="gradient-text">questions</span></h2>
+    </div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <button class="faq-question">Do I need coding knowledge to use this? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">No coding knowledge required. The web dashboard is fully point-and-click. We handle all the technical setup for you.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can you install and configure everything for me? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. Every plan includes full installation and configuration by our team. You just provide access and we do the rest.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Does it work with FiveM and RP servers? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Absolutely. The bot is used by gaming, FiveM, RP, and developer communities. It works with any Discord server regardless of type.</div></div>
+      </div>
+    </div>
+    <div class="text-center mt-32 fade-in">
+      <a href="faq.html" class="btn btn-outline"><i class="fa-solid fa-arrow-right"></i> View All Questions</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section cta-final">
+  <div class="cta-orb cta-orb-1"></div>
+  <div class="cta-orb cta-orb-2"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="badge fade-in"><i class="fa-solid fa-rocket"></i> Stop waiting. Start winning.</div>
+    <h2 class="fade-in">Your server deserves<br /><span class="gradient-text">professional tools.</span></h2>
+    <p class="fade-in">Join hundreds of servers already powered by NexusPanel. One payment. Yours forever. Installed for you.</p>
+    <div class="cta-actions fade-in">
+      <a href="pricing.html" class="btn btn-primary btn-lg" id="ctaGetStarted"><i class="fa-solid fa-bolt"></i> Get Started Today</a>
+      <a href="dashboard-demo.html" class="btn btn-ghost btn-lg" id="ctaViewDemo"><i class="fa-solid fa-display"></i> View Live Dashboard</a>
+      <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-lg" id="ctaDiscord"><i class="fa-brands fa-discord"></i> Contact us on Discord</a>
+    </div>
+    <div class="cta-trust fade-in">
+      <span><i class="fa-solid fa-shield-halved"></i> One-time payment — no subscriptions</span>
+      <span><i class="fa-solid fa-wrench"></i> Fully installed by our team</span>
+      <span><i class="fa-solid fa-headset"></i> Real human support</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:0">
+          <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          NexusPanel
+        </a>
+        <p>Professional Discord bot &amp; dashboard for server owners who take their community seriously.</p>
+        <div class="footer-discord-cta">
+          <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-sm"><i class="fa-brands fa-discord"></i> Join our Discord</a>
+        </div>
+        <div class="footer-badges">
+          <span class="footer-badge"><i class="fa-solid fa-shield-halved"></i> Secure</span>
+          <span class="footer-badge"><i class="fa-solid fa-bolt"></i> Fast Setup</span>
+          <span class="footer-badge"><i class="fa-solid fa-award"></i> Premium</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html"><i class="fa-solid fa-puzzle-piece"></i> Features</a></li>
+          <li><a href="pricing.html"><i class="fa-solid fa-tag"></i> Pricing</a></li>
+          <li><a href="dashboard-demo.html"><i class="fa-solid fa-display"></i> Dashboard Demo</a></li>
+          <li><a href="demo.html"><i class="fa-solid fa-play"></i> Screenshots</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://discord.gg/" target="_blank"><i class="fa-brands fa-discord"></i> Discord Server</a></li>
+          <li><a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-file-lines"></i> Terms of Service</a></li>
+          <li><a href="#"><i class="fa-solid fa-lock"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="fa-solid fa-cookie"></i> Cookie Policy</a></li>
+        </ul>
+        <h4 style="margin-top:24px">Compatible With</h4>
+        <div class="footer-compat">
+          <span>FiveM</span><span>Gaming</span><span>RP</span><span>Dev</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p style="color:var(--text-dim)">&copy; 2026 NexusPanel. All rights reserved. — Built with <i class="fa-solid fa-heart" style="color:#a855f7"></i> for serious communities.</p>
+      <div class="footer-social">
+        <a href="https://discord.gg/" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="contact.html" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

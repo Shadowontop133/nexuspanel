@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — NexusPanel | Discord Server Management Platform</title>
+  <meta name="description" content="Get in touch with the NexusPanel team to receive a custom setup or live demo. We respond within hours." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .contact-section { padding: 60px 0 100px; }
+    .contact-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+    }
+    .plan-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+    .plan-pill {
+      padding: 8px 18px; border-radius: 100px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid var(--border-light); color: var(--text-muted); cursor: pointer;
+      background: var(--bg-surface); transition: all var(--transition);
+    }
+    .plan-pill:hover, .plan-pill.selected { background: var(--primary-glow); border-color: var(--primary); color: var(--accent-light); }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>NexusPanel</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-actions"><a href="pricing.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bolt"></i> Get Started</a></div>
+    <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <ul>
+      <li><a href="index.html">Home</a></li><li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li><li><a href="demo.html">Demo</a></li>
+      <li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="pricing.html" class="btn btn-primary mt-16"><i class="fa-solid fa-bolt"></i> Get Started</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container">
+    <div class="badge fade-in"><i class="fa-solid fa-envelope"></i> Get In Touch</div>
+    <h1 class="fade-in">Get in touch to receive a<br /><span class="gradient-text">custom setup or demo</span></h1>
+    <p class="fade-in">Fill out the form below or contact us directly on Discord. We respond within 2–4 hours.</p>
+    <div class="fade-in" style="margin-top:20px">
+      <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-lg" id="contactDiscordBtn"><i class="fa-brands fa-discord"></i> Contact us on Discord</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-wrapper fade-in">
+
+      <!-- Left Info -->
+      <div class="contact-info">
+        <h2>How it <span class="gradient-text">works</span></h2>
+        <p>Send us your details and we'll reach out to discuss your server's needs, confirm the plan, and start setup.</p>
+        <div class="contact-points">
+          <div class="contact-point">
+            <div class="contact-point-icon"><i class="fa-solid fa-paper-plane"></i></div>
+            <div class="contact-point-text">
+              <strong>1. Submit the form</strong>
+              <span>Tell us about your server and which plan you're interested in.</span>
+            </div>
+          </div>
+          <div class="contact-point">
+            <div class="contact-point-icon"><i class="fa-brands fa-discord"></i></div>
+            <div class="contact-point-text">
+              <strong>2. We contact you on Discord</strong>
+              <span>We'll reach out within a few hours to discuss and confirm.</span>
+            </div>
+          </div>
+          <div class="contact-point">
+            <div class="contact-point-icon"><i class="fa-solid fa-rocket"></i></div>
+            <div class="contact-point-text">
+              <strong>3. We handle setup</strong>
+              <span>After confirmation, we install and configure everything for you.</span>
+            </div>
+          </div>
+          <div class="contact-point">
+            <div class="contact-point-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="contact-point-text">
+              <strong>4. Your server is live</strong>
+              <span>We walk you through the dashboard and hand everything over to you.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;padding:20px 24px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius)">
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:12px">Response Time</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <i class="fa-solid fa-clock" style="color:var(--accent-light)"></i>
+            <span style="font-size:0.9rem">Usually within <strong style="color:var(--text)">2–4 hours</strong> on Discord</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h3 style="margin-bottom:6px">Send us a message</h3>
+        <p style="font-size:0.9rem;margin-bottom:28px">All fields marked with * are required.</p>
+
+        <div id="formSuccess" class="form-success">
+          <i class="fa-solid fa-circle-check"></i>&nbsp; Your message has been sent! We'll contact you on Discord shortly.
+        </div>
+
+        <form class="form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="discord">Discord Username *</label>
+              <input type="text" id="discord" name="discord" placeholder="username#0000 or @username" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="serversize">Server Size *</label>
+            <select id="serversize" name="serversize" required>
+              <option value="" disabled selected>Select your server size</option>
+              <option value="small">Small — Under 100 members</option>
+              <option value="medium">Medium — 100 to 500 members</option>
+              <option value="large">Large — 500 to 2,000 members</option>
+              <option value="xlarge">Very Large — 2,000+ members</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Interested Plan *</label>
+            <div class="plan-pills">
+              <div class="plan-pill" data-plan="starter" onclick="selectPlan(this)">Starter — 299€</div>
+              <div class="plan-pill" data-plan="pro" onclick="selectPlan(this)">Pro — 699€</div>
+              <div class="plan-pill" data-plan="premium" onclick="selectPlan(this)">Premium — 1199€</div>
+              <div class="plan-pill" data-plan="maintenance" onclick="selectPlan(this)">Maintenance — 29€/mo</div>
+              <div class="plan-pill" data-plan="custom" onclick="selectPlan(this)">Custom / Not sure</div>
+            </div>
+            <input type="hidden" id="selectedPlan" name="plan" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell us about your server, what you need, and any specific requirements..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>NexusPanel</a>
+        <p>Professional Discord bot and dashboard for serious community owners.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="demo.html">Demo</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p style="color:var(--text-dim)">&copy; 2025 NexusPanel. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="https://discord.gg/" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+// Pre-select plan from URL query param
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const plan = params.get('plan');
+  if (plan) {
+    const pill = document.querySelector(`.plan-pill[data-plan="${plan}"]`);
+    if (pill) { pill.classList.add('selected'); document.getElementById('selectedPlan').value = plan; }
+  }
+})();
+
+function selectPlan(el) {
+  document.querySelectorAll('.plan-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('selectedPlan').value = el.dataset.plan;
+}
+</script>
+</body>
+</html>

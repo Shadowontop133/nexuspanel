@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Dashboard Demo — NexusPanel</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .dash-wrap { display:flex; min-height:calc(100vh - 80px); margin-top:80px; }
+    .dash-sidebar {
+      width:240px; flex-shrink:0; background:var(--bg-surface);
+      border-right:1px solid var(--border-light); padding:24px 12px;
+      display:flex; flex-direction:column; gap:4px; position:sticky; top:80px; height:calc(100vh - 80px); overflow-y:auto;
+    }
+    .dash-logo { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1rem; padding:12px 14px; margin-bottom:12px; }
+    .dash-logo .logo-icon { width:32px; height:32px; background:var(--gradient); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.85rem; color:#fff; }
+    .dash-section-label { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-dim); padding:16px 14px 6px; }
+    .dash-nav-item {
+      display:flex; align-items:center; gap:10px; padding:10px 14px;
+      border-radius:10px; font-size:0.88rem; color:var(--text-muted);
+      cursor:pointer; transition:all var(--transition);
+    }
+    .dash-nav-item:hover { background:rgba(255,255,255,0.04); color:var(--text); }
+    .dash-nav-item.active { background:var(--primary-glow); color:var(--accent-light); border:1px solid var(--border); }
+    .dash-nav-item i { width:16px; text-align:center; font-size:0.8rem; }
+    .dash-nav-item .nav-badge { margin-left:auto; background:var(--primary); color:#fff; font-size:0.65rem; font-weight:700; padding:2px 7px; border-radius:100px; }
+    .dash-main { flex:1; padding:32px; overflow-y:auto; }
+    .dash-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:32px; flex-wrap:wrap; gap:16px; }
+    .dash-header h1 { font-size:1.6rem; }
+    .dash-header p { color:var(--text-muted); font-size:0.88rem; margin:4px 0 0; }
+    .dash-header-actions { display:flex; gap:10px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+    @media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr);} .dash-sidebar{display:none;}}
+    .stat-card {
+      background:var(--bg-card); border:1px solid var(--border-light);
+      border-radius:var(--radius); padding:20px; transition:all var(--transition);
+    }
+    .stat-card:hover { border-color:var(--border); transform:translateY(-2px); }
+    .stat-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .stat-icon { width:38px; height:38px; border-radius:10px; background:var(--primary-glow); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.9rem; color:var(--accent-light); }
+    .stat-change { font-size:0.75rem; font-weight:600; padding:3px 8px; border-radius:100px; }
+    .stat-change.up { background:rgba(16,185,129,0.12); color:#10b981; }
+    .stat-change.down { background:rgba(239,68,68,0.12); color:#f87171; }
+    .stat-val { font-family:'Space Grotesk',sans-serif; font-size:1.8rem; font-weight:800; }
+    .stat-label { font-size:0.78rem; color:var(--text-dim); margin-top:4px; }
+    .dash-row { display:grid; grid-template-columns:2fr 1fr; gap:20px; margin-bottom:24px; }
+    @media(max-width:900px){.dash-row{grid-template-columns:1fr;}}
+    .panel { background:var(--bg-card); border:1px solid var(--border-light); border-radius:var(--radius); padding:24px; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .panel-head h3 { font-size:0.95rem; }
+    .panel-head span { font-size:0.78rem; color:var(--text-dim); }
+    .chart-wrap { display:flex; align-items:flex-end; gap:6px; height:100px; }
+    .chart-col { flex:1; border-radius:4px 4px 0 0; background:var(--primary-glow); border:1px solid var(--border); transition:all 0.3s; cursor:pointer; }
+    .chart-col:hover { background:var(--primary); }
+    .chart-col.peak { background:linear-gradient(180deg,#7c3aed,#a855f7); border-color:var(--primary); }
+    .chart-labels { display:flex; gap:6px; margin-top:8px; }
+    .chart-labels span { flex:1; text-align:center; font-size:0.65rem; color:var(--text-dim); }
+    .activity-list { display:flex; flex-direction:column; gap:10px; }
+    .activity-item { display:flex; align-items:flex-start; gap:12px; padding:10px; border-radius:8px; background:var(--bg-surface); }
+    .act-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+    .act-dot.green { background:#10b981; } .act-dot.red { background:#f87171; } .act-dot.purple { background:#a855f7; } .act-dot.amber { background:#f59e0b; }
+    .act-text { font-size:0.82rem; color:var(--text-muted); flex:1; }
+    .act-text strong { color:var(--text); display:block; }
+    .act-time { font-size:0.72rem; color:var(--text-dim); flex-shrink:0; }
+    .members-table { width:100%; border-collapse:collapse; }
+    .members-table th { text-align:left; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim); padding:8px 12px; border-bottom:1px solid var(--border-light); }
+    .members-table td { padding:12px; border-bottom:1px solid var(--border-light); font-size:0.85rem; }
+    .members-table tr:last-child td { border-bottom:none; }
+    .member-info { display:flex; align-items:center; gap:10px; }
+    .member-av { width:32px; height:32px; border-radius:50%; background:var(--primary-glow); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; color:var(--accent-light); }
+    .status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+    .status-dot.online { background:#10b981; } .status-dot.offline { background:var(--text-dim); }
+    .role-pill { display:inline-block; padding:3px 10px; border-radius:100px; font-size:0.72rem; font-weight:600; }
+    .role-admin { background:rgba(239,68,68,0.15); color:#f87171; }
+    .role-mod { background:rgba(245,158,11,0.15); color:#fbbf24; }
+    .role-trusted { background:rgba(16,185,129,0.15); color:#10b981; }
+    .role-member { background:var(--primary-glow); color:var(--accent-light); }
+    .demo-notice { background:rgba(124,58,237,0.08); border:1px solid var(--border); border-radius:var(--radius); padding:14px 20px; display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+    .demo-notice i { color:var(--accent-light); }
+    .demo-notice p { font-size:0.85rem; color:var(--text-muted); margin:0; }
+    .demo-notice strong { color:var(--text); }
+    .quick-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+    @media(max-width:700px){.quick-actions{grid-template-columns:repeat(2,1fr);}}
+    .qa-btn { background:var(--bg-surface); border:1px solid var(--border-light); border-radius:var(--radius); padding:16px; text-align:center; cursor:pointer; transition:all var(--transition); }
+    .qa-btn:hover { border-color:var(--border); background:var(--bg-card-hover); }
+    .qa-btn i { display:block; font-size:1.2rem; color:var(--accent-light); margin-bottom:8px; }
+    .qa-btn span { font-size:0.78rem; color:var(--text-muted); font-weight:500; }
+    .back-bar { background:var(--bg-surface); border-bottom:1px solid var(--border-light); padding:12px 32px; display:flex; align-items:center; gap:12px; }
+    .back-bar a { font-size:0.85rem; color:var(--text-muted); display:flex; align-items:center; gap:6px; transition:color var(--transition); }
+    .back-bar a:hover { color:var(--accent-light); }
+    .server-select { display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--border-light); border-radius:8px; padding:8px 14px; font-size:0.85rem; cursor:pointer; transition:all var(--transition); }
+    .server-select:hover { border-color:var(--border); }
+    .server-dot { width:10px; height:10px; border-radius:50%; background:#10b981; }
+  </style>
+</head>
+<body>
+
+<!-- BACK BAR -->
+<div class="back-bar">
+  <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to site</a>
+  <span style="color:var(--text-dim)">|</span>
+  <div class="server-select">
+    <div class="server-dot"></div>
+    <i class="fa-brands fa-discord" style="color:#5865F2"></i>
+    NexusPanel Community
+    <i class="fa-solid fa-chevron-down" style="color:var(--text-dim);font-size:0.7rem;margin-left:6px"></i>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:10px">
+    <a href="pricing.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bolt"></i> Get This Dashboard</a>
+  </div>
+</div>
+
+<!-- DASH LAYOUT -->
+<div class="dash-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar">
+    <div class="dash-logo">
+      <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      NexusPanel
+    </div>
+    <div class="dash-section-label">Overview</div>
+    <div class="dash-nav-item active"><i class="fa-solid fa-house"></i> Dashboard</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-chart-line"></i> Analytics</div>
+    <div class="dash-section-label">Management</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-users"></i> Members <span class="nav-badge">2,847</span></div>
+    <div class="dash-nav-item"><i class="fa-solid fa-user-tag"></i> Roles</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-hashtag"></i> Channels</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-gift"></i> Giveaways</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-lightbulb"></i> Suggestions</div>
+    <div class="dash-section-label">Security</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-shield"></i> Anti-Raid <span class="nav-badge" style="background:#10b981">ON</span></div>
+    <div class="dash-nav-item"><i class="fa-solid fa-ban"></i> Anti-Spam</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-check-circle"></i> Verification</div>
+    <div class="dash-section-label">Logs</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-scroll"></i> Audit Logs <span class="nav-badge" style="background:#f59e0b">3</span></div>
+    <div class="dash-nav-item"><i class="fa-solid fa-triangle-exclamation"></i> Mod Actions</div>
+    <div class="dash-section-label">Settings</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-gear"></i> Configuration</div>
+    <div class="dash-nav-item"><i class="fa-solid fa-plug"></i> Integrations</div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- DEMO NOTICE -->
+    <div class="demo-notice fade-in">
+      <i class="fa-solid fa-circle-info fa-lg"></i>
+      <p><strong>Interactive Demo</strong> — This is a read-only preview of the NexusPanel. <a href="pricing.html" style="color:var(--accent-light)">Get started</a> to unlock your live server panel.</p>
+    </div>
+
+    <!-- HEADER -->
+    <div class="dash-header fade-in">
+      <div>
+        <h1>Overview</h1>
+        <p>Wednesday, April 30, 2026 &mdash; NexusPanel Community</p>
+      </div>
+      <div class="dash-header-actions">
+        <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-sm"><i class="fa-brands fa-discord"></i> Open Discord</a>
+        <a href="pricing.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bolt"></i> Get Started</a>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> +24</span>
+        </div>
+        <div class="stat-val" style="color:#a855f7">2,847</div>
+        <div class="stat-label">Total Members</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><i class="fa-solid fa-circle" style="color:#10b981;font-size:0.6rem"></i></div>
+          <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> +12</span>
+        </div>
+        <div class="stat-val" style="color:#10b981">412</div>
+        <div class="stat-label">Online Now</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><i class="fa-solid fa-check-double"></i></div>
+          <span class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 84%</span>
+        </div>
+        <div class="stat-val" style="color:#7c3aed">2,391</div>
+        <div class="stat-label">Verified Members</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <span class="stat-change down"><i class="fa-solid fa-arrow-up"></i> 3</span>
+        </div>
+        <div class="stat-val" style="color:#f59e0b">3</div>
+        <div class="stat-label">Alerts Today</div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions fade-in">
+      <div class="qa-btn"><i class="fa-solid fa-user-plus"></i><span>Add Role</span></div>
+      <div class="qa-btn"><i class="fa-solid fa-lock"></i><span>Lockdown</span></div>
+      <div class="qa-btn"><i class="fa-solid fa-envelope"></i><span>Announce</span></div>
+      <div class="qa-btn"><i class="fa-solid fa-gift"></i><span>Giveaway</span></div>
+    </div>
+
+    <!-- CHART + ACTIVITY -->
+    <div class="dash-row fade-in">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Member Activity &mdash; Last 7 Days</h3>
+          <span>Messages + Joins</span>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-col" style="height:42%"></div>
+          <div class="chart-col" style="height:61%"></div>
+          <div class="chart-col" style="height:55%"></div>
+          <div class="chart-col" style="height:78%"></div>
+          <div class="chart-col" style="height:64%"></div>
+          <div class="chart-col peak" style="height:95%"></div>
+          <div class="chart-col" style="height:72%"></div>
+        </div>
+        <div class="chart-labels">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Live Activity</h3>
+          <span>Real-time</span>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="act-dot green"></div>
+            <div class="act-text"><strong>Alex#1234 verified</strong>OAuth2 verification passed</div>
+            <div class="act-time">2m ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-dot red"></div>
+            <div class="act-text"><strong>Spam detected</strong>AutoMod triggered &mdash; 3 msgs</div>
+            <div class="act-time">5m ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-dot purple"></div>
+            <div class="act-text"><strong>Role assigned</strong>Trusted Member &rarr; Shadow</div>
+            <div class="act-time">11m ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-dot amber"></div>
+            <div class="act-text"><strong>New join</strong>User joined the server</div>
+            <div class="act-time">18m ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-dot green"></div>
+            <div class="act-text"><strong>Giveaway ended</strong>Winner: Nova#5678</div>
+            <div class="act-time">32m ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBERS TABLE -->
+    <div class="panel fade-in">
+      <div class="panel-head">
+        <h3>Recent Members</h3>
+        <span>Showing 5 of 2,847</span>
+      </div>
+      <table class="members-table">
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Status</th>
+            <th>Role</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="member-info"><div class="member-av">SH</div>Shadow#0001</div></td>
+            <td><span class="status-dot online"></span>Online</td>
+            <td><span class="role-pill role-admin">Admin</span></td>
+            <td>Jan 12, 2024</td>
+            <td><i class="fa-solid fa-ellipsis" style="color:var(--text-dim);cursor:pointer"></i></td>
+          </tr>
+          <tr>
+            <td><div class="member-info"><div class="member-av" style="background:rgba(245,158,11,0.15);color:#fbbf24">MO</div>Mods#4210</div></td>
+            <td><span class="status-dot online"></span>Online</td>
+            <td><span class="role-pill role-mod">Moderator</span></td>
+            <td>Feb 3, 2024</td>
+            <td><i class="fa-solid fa-ellipsis" style="color:var(--text-dim);cursor:pointer"></i></td>
+          </tr>
+          <tr>
+            <td><div class="member-info"><div class="member-av" style="background:rgba(16,185,129,0.12);color:#10b981">AL</div>Alex#1234</div></td>
+            <td><span class="status-dot online"></span>Online</td>
+            <td><span class="role-pill role-trusted">Trusted</span></td>
+            <td>Apr 28, 2026</td>
+            <td><i class="fa-solid fa-ellipsis" style="color:var(--text-dim);cursor:pointer"></i></td>
+          </tr>
+          <tr>
+            <td><div class="member-info"><div class="member-av" style="background:rgba(124,58,237,0.12)">NO</div>Nova#5678</div></td>
+            <td><span class="status-dot offline"></span>Offline</td>
+            <td><span class="role-pill role-member">Member</span></td>
+            <td>Apr 29, 2026</td>
+            <td><i class="fa-solid fa-ellipsis" style="color:var(--text-dim);cursor:pointer"></i></td>
+          </tr>
+          <tr>
+            <td><div class="member-info"><div class="member-av" style="background:rgba(124,58,237,0.12)">DE</div>Dev#9999</div></td>
+            <td><span class="status-dot offline"></span>Offline</td>
+            <td><span class="role-pill role-member">Member</span></td>
+            <td>Apr 30, 2026</td>
+            <td><i class="fa-solid fa-ellipsis" style="color:var(--text-dim);cursor:pointer"></i></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="cta-section cta-final fade-in" style="margin-top:32px;border-radius:var(--radius-lg);border:1px solid var(--border);">
+      <div class="cta-orb cta-orb-1"></div>
+      <div class="cta-orb cta-orb-2"></div>
+      <div style="position:relative;z-index:1">
+        <div class="badge"><i class="fa-solid fa-rocket"></i> Ready to take control?</div>
+        <h2>Get this dashboard<br /><span class="gradient-text">for your server today.</span></h2>
+        <p>One-time payment. Fully installed by our team. No subscriptions, ever.</p>
+        <div class="cta-actions">
+          <a href="pricing.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt"></i> Get Started</a>
+          <a href="https://discord.gg/" target="_blank" class="btn btn-discord btn-lg"><i class="fa-brands fa-discord"></i> Contact on Discord</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
